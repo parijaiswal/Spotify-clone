@@ -1,8 +1,11 @@
 import React from 'react'
 import { songsData } from '../assets/assets'
 import { assets } from '../assets/assets'
+import { PlayerContext } from '../context/PlayerContext'
+import { useContext } from 'react'
 
 const Player = () => {
+    const {seekBar,seekBg,playStatus,play,pause} = useContext(PlayerContext);
   return (
     <div className="h-[10%] bg-black flex justify-between items-center text-white px-4">
         <div className=" lg:flex items-center gap-4">
@@ -26,8 +29,8 @@ const Player = () => {
             {/* progress bar part */}
             <div className="flex items-center gap-5">
                 <p className="">1:06</p>
-                <div className="w-[60vw] max-w-[500px] bg-gray-300 rounded-full cursor-pointer">
-                    <hr className="h-1 border-none w-0 bg-green-800 rounded-full"/>
+                <div ref={seekBg} className="w-[60vw] max-w-[500px] bg-gray-300 rounded-full cursor-pointer">
+                    <hr ref={seekBar} className="h-1 border-none w-0 bg-green-800 rounded-full"/>
                 </div>
                 <p>3:20</p>
             </div>
