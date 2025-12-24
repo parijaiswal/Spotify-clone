@@ -1,38 +1,42 @@
 import React from 'react'
-import { songsData } from '../assets/assets'
 import { assets } from '../assets/assets'
 import { PlayerContext } from '../context/PlayerContext'
 import { useContext } from 'react'
 
 const Player = () => {
-    const {seekBar,seekBg,playStatus,play,pause} = useContext(PlayerContext);
+    const {track,seekBar,seekBg,playStatus,play,pause,time,previous,next,seekSong} = useContext(PlayerContext);
   return (
     <div className="h-[10%] bg-black flex justify-between items-center text-white px-4">
         <div className=" lg:flex items-center gap-4">
-            <img className="w-12" src={songsData[0].image} alt="song image" />
+            <img className="w-12" src={track.image} alt="song image" />
         
         {/* current song image at the left side */}
         <div> 
-            <p>{songsData[0].name}</p>
-            <p>{songsData[0].desc.slice(0,12)}</p>
+            <p>{track.name}</p>
+            <p>{track.desc.slice(0,12)}</p>
         </div>
         </div>
         <div className="flex flex-col items-center gap-1 m-auto">
             {/* player controls part*/}
             <div className="flex gap-4">
                 <img src={assets.shuffle_icon} alt="shuffle-icon" className="w-4 cursor-pointer" />
-                <img src={assets.prev_icon} alt="previous-icon" className="w-4 cursor-pointer" />
-                <img src={assets.play_icon} alt="play-icon" className="w-4 cursor-pointer" />
-                <img src={assets.next_icon} alt="next-icon" className="w-4 cursor-pointer" />
+                <img onClick={previous} src={assets.prev_icon} alt="previous-icon" className="w-4 cursor-pointer" />
+                {playStatus
+                ? <img onClick={pause} src={assets.pause_icon} alt="pause-icon" className="w-4 cursor-pointer" /> 
+                : <img onClick={play} src={assets.play_icon} alt="play-icon" className="w-4 cursor-pointer" />
+                }
+                
+               
+                <img onClick={next} src={assets.next_icon} alt="next-icon" className="w-4 cursor-pointer" />
                 <img src={assets.loop_icon} alt="loop-icon" className="w-4 cursor-pointer" />
             </div>
             {/* progress bar part */}
             <div className="flex items-center gap-5">
-                <p className="">1:06</p>
-                <div ref={seekBg} className="w-[60vw] max-w-[500px] bg-gray-300 rounded-full cursor-pointer">
+                <p className="">{time.currentTime.minute}:{time.currentTime.second}</p>
+                <div ref={seekBg} onClick={seekSong} className="w-[60vw] max-w-[500px] bg-gray-300 rounded-full cursor-pointer">
                     <hr ref={seekBar} className="h-1 border-none w-0 bg-green-800 rounded-full"/>
                 </div>
-                <p>3:20</p>
+                <p>{time.totalTime.minute}:{time.totalTime.second}</p>
             </div>
         </div>
         {/* right side controls at the bottom part*/}
